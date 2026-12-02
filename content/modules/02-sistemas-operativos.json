@@ -1,0 +1,409 @@
+{
+  "id": "02-sistemas-operativos",
+  "order": 2,
+  "cartridgeCode": "DMG-SI-02",
+  "title": "Sistemas Operativos: Ubuntu & Kali",
+  "subtitle": "Kernel, FHS, administración práctica completa en Ubuntu, redes y laboratorio ético Kali.",
+  "defaultUnlocked": true,
+  "indexTopics": [
+    "2.1 Arquitectura del SO: Kernel, Shell y jerarquía de directorios FHS (/etc, /home, /var)",
+    "2.2 Lab Ubuntu I: Navegación, rutas, gestión de archivos (mkdir, cp, mv, rm) y redirecciones",
+    "2.3 Lab Ubuntu II: Permisos rwx/octales (chmod), propietarios (chown) y búsqueda (find, grep)",
+    "2.4 Lab Ubuntu III: Gestión de procesos (ps, kill), disco/memoria (df, free) y tuberías (|)",
+    "2.5 Lab Ubuntu IV: Paquetes (apt) y análisis de registros (/var/log/syslog y auth.log)",
+    "2.6 Lab Kali Linux: Reconocimiento ético de red en entorno aislado (ip a, nmap, curl)",
+    "2.7 Práctica Final Evaluable: Administración integral Ubuntu + Auditoría Kali"
+  ],
+  "lessons": [
+    {
+      "id": "2-1-intro-so",
+      "title": "2.1 Kernel, Shell y Jerarquía FHS",
+      "type": "quiz",
+      "xp": 60,
+      "pages": [
+        {
+          "title": "Anatomía de un Sistema Operativo",
+          "paragraphs": [
+            "El Sistema Operativo gestiona los recursos de hardware (CPU, RAM, discos, red) y ofrece servicios a los programas.",
+            "Su corazón es el Kernel (núcleo), que trabaja en modo privilegiado hablando directamente con el hardware. Encima está la Shell (ej. bash o zsh), que interpreta los comandos que escribe el usuario."
+          ],
+          "diagram": "[Usuario] -> [Shell: bash] -> [Llamadas al sistema] -> [Kernel Linux] -> [Hardware]"
+        },
+        {
+          "title": "Estructura de directorios en Linux (FHS)",
+          "paragraphs": [
+            "En Linux todo cuelga de un único árbol que empieza en la raíz '/' (no hay letras C:, D:):"
+          ],
+          "bullets": [
+            "/home/usuario : carpeta personal de cada alumno o usuario.",
+            "/root : carpeta personal del superusuario administrador (root).",
+            "/etc : archivos de configuración del sistema.",
+            "/var/log : registros (logs) de actividad y errores del sistema.",
+            "/bin y /usr/bin : comandos y ejecutables esenciales."
+          ],
+          "tip": "El símbolo '~' (virgulilla) es un atajo que siempre apunta a tu directorio personal (/home/alumno)."
+        }
+      ],
+      "challenge": {
+        "questions": [
+          {
+            "question": "¿En qué directorio de Linux se guardan habitualmente los archivos de configuración del sistema?",
+            "options": [
+              "/home",
+              "/etc",
+              "/tmp",
+              "/bin"
+            ],
+            "answerIndex": 1,
+            "explanation": "/etc almacena la configuración global del sistema y servicios."
+          },
+          {
+            "question": "¿Qué componente del Sistema Operativo interpreta los comandos que escribe el usuario en la terminal?",
+            "options": [
+              "La BIOS",
+              "El Kernel exclusivamente",
+              "La Shell (por ejemplo, bash)",
+              "El archivo /etc/passwd"
+            ],
+            "answerIndex": 2,
+            "explanation": "La Shell es el intérprete de órdenes entre el usuario y el kernel."
+          }
+        ],
+        "solutionHint": "Respuestas correctas: 1) /etc, 2) La Shell (por ejemplo, bash)."
+      }
+    },
+    {
+      "id": "2-2-ubuntu-archivos",
+      "title": "2.2 Lab Ubuntu I: Rutas, Archivos y Copias",
+      "type": "terminal",
+      "xp": 90,
+      "pages": [
+        {
+          "title": "Navegación y gestión básica en Ubuntu",
+          "paragraphs": [
+            "En Ubuntu trabajarás casi siempre desde la terminal para automatizar tareas de administración. Es fundamental diferenciar rutas absolutas (empiezan por '/') de rutas relativas (desde tu carpeta actual)."
+          ],
+          "bullets": [
+            "pwd / ls -la : ver directorio actual y listar incluyendo ocultos y permisos.",
+            "mkdir -p ruta/subruta : crear directorios anidados en un solo paso.",
+            "cp origen destino : copiar un archivo (usa -r para carpetas).",
+            "mv origen destino : mover o renombrar archivos.",
+            "echo \"texto\" > archivo.txt : crear o sobrescribir texto (>> añade sin borrar)."
+          ],
+          "tip": "Usa las flechas ↑ y ↓ dentro del terminal para recuperar comandos que ya has escrito."
+        }
+      ],
+      "challenge": {
+        "profile": "ubuntu",
+        "prompt": "1) Crea en /home/alumno el árbol 'proyecto/backups' (usa mkdir -p). 2) Crea '/home/alumno/proyecto/notas.txt' con el texto 'Ubuntu DAM1'. 3) Copia 'notas.txt' dentro de 'proyecto/backups/' con nombre 'notas.bak'. 4) Consulta /etc/os-release con cat.",
+        "initialFiles": {},
+        "checks": [
+          {
+            "type": "dirExists",
+            "path": "/home/alumno/proyecto/backups",
+            "label": "Existe /home/alumno/proyecto/backups"
+          },
+          {
+            "type": "fileContains",
+            "path": "/home/alumno/proyecto/notas.txt",
+            "text": "Ubuntu DAM1",
+            "label": "Existe notas.txt con 'Ubuntu DAM1'"
+          },
+          {
+            "type": "fileContains",
+            "path": "/home/alumno/proyecto/backups/notas.bak",
+            "text": "Ubuntu DAM1",
+            "label": "Copiado en proyecto/backups/notas.bak"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "cat\\s+/etc/os-release",
+            "label": "Has consultado /etc/os-release con cat"
+          }
+        ],
+        "hint": "Empieza con 'mkdir -p ~/proyecto/backups', luego usa 'echo \"Ubuntu DAM1\" > ~/proyecto/notas.txt' y 'cp' para duplicarlo como 'notas.bak'.",
+        "solutionHint": "mkdir -p ~/proyecto/backups && echo \"Ubuntu DAM1\" > ~/proyecto/notas.txt && cp ~/proyecto/notas.txt ~/proyecto/backups/notas.bak && cat /etc/os-release"
+      }
+    },
+    {
+      "id": "2-3-ubuntu-permisos",
+      "title": "2.3 Lab Ubuntu II: Permisos Octales y Búsqueda",
+      "type": "terminal",
+      "xp": 100,
+      "pages": [
+        {
+          "title": "Permisos rwx, chmod y chown",
+          "paragraphs": [
+            "Cada archivo en Linux define permisos para Propietario (u), Grupo (g) y Otros (o). Cada dígito octal es la suma de:"
+          ],
+          "bullets": [
+            "r (lectura) = 4  |  w (escritura) = 2  |  x (ejecución / paso) = 1",
+            "750 -> u=rwx (7), g=r-x (5), o=--- (0). Ideal para scripts privados de grupo.",
+            "644 -> u=rw- (6), g=r-- (4), o=r-- (4). Habitual en archivos de texto/web.",
+            "stat archivo : muestra los permisos exactos y propietario de un fichero."
+          ]
+        },
+        {
+          "title": "Buscar archivos y patrones: find y grep",
+          "paragraphs": [
+            "Para localizar un fichero por nombre en todo un árbol usamos find, y para buscar texto dentro de archivos usamos grep."
+          ],
+          "bullets": [
+            "find /home/alumno -name \"*.sh\" : busca scripts dentro de tu carpeta.",
+            "grep -i \"failed\" /var/log/auth.log : busca sin distinguir mayúsculas."
+          ],
+          "tip": "Puedes comprobar los permisos resultantes ejecutando 'ls -la' o 'stat ~/backup.sh'."
+        }
+      ],
+      "challenge": {
+        "profile": "ubuntu",
+        "prompt": "1) Cambia los permisos de '/home/alumno/backup.sh' a 750 (rwxr-x---). 2) Cambia los permisos de '/home/alumno/secreto.conf' a 600 (solo lectura/escritura propietario). 3) Busca archivos en '/var/log' con find y filtra 'Failed' en /var/log/auth.log con grep.",
+        "initialFiles": {
+          "/home/alumno/backup.sh": {
+            "content": "#!/bin/bash\necho \"Copia de seguridad DAM1\"\n",
+            "perms": "644"
+          },
+          "/home/alumno/secreto.conf": {
+            "content": "DB_MODE=local\n",
+            "perms": "644"
+          }
+        },
+        "checks": [
+          {
+            "type": "filePerms",
+            "path": "/home/alumno/backup.sh",
+            "perms": "750",
+            "label": "backup.sh tiene permisos 750"
+          },
+          {
+            "type": "filePerms",
+            "path": "/home/alumno/secreto.conf",
+            "perms": "600",
+            "label": "secreto.conf tiene permisos 600"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "find\\s+/var/log",
+            "label": "Has ejecutado find sobre /var/log"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "grep.*Failed.*/var/log/auth\\.log",
+            "label": "Has filtrado 'Failed' en /var/log/auth.log"
+          }
+        ],
+        "hint": "Usa 'chmod 750 ~/backup.sh', 'chmod 600 ~/secreto.conf', 'find /var/log' y 'grep Failed /var/log/auth.log'.",
+        "solutionHint": "chmod 750 ~/backup.sh && chmod 600 ~/secreto.conf && find /var/log && grep Failed /var/log/auth.log"
+      }
+    },
+    {
+      "id": "2-4-ubuntu-procesos",
+      "title": "2.4 Lab Ubuntu III: Procesos, Disco y Tuberías",
+      "type": "terminal",
+      "xp": 100,
+      "pages": [
+        {
+          "title": "Monitorización de procesos y recursos",
+          "paragraphs": [
+            "Un administrador de Ubuntu necesita comprobar qué procesos consumen CPU/RAM, cuánto espacio libre queda en disco y detener procesos bloqueados."
+          ],
+          "bullets": [
+            "ps aux : lista los procesos activos y su PID (identificador de proceso).",
+            "ps aux | grep python : combina la salida con una tubería (|) para filtrar.",
+            "kill <PID> : envía señal de terminación al proceso indicado.",
+            "df -h : muestra el espacio ocupado y disponible en discos.",
+            "free -h : muestra la memoria RAM y Swap usada/libre."
+          ],
+          "tip": "Nunca mates el PID 1 (/sbin/init) ni tu propia shell (-bash). Busca primero el PID exacto con 'ps aux'."
+        }
+      ],
+      "challenge": {
+        "profile": "ubuntu",
+        "prompt": "1) Lista los procesos con 'ps aux' y localiza el proceso 'proceso_test.py' que consume demasiada CPU. 2) Detén ese proceso usando 'kill <PID>'. 3) Comprueba el espacio en disco con 'df -h' y guarda la salida de 'free -h' en '/home/alumno/memoria.txt'.",
+        "initialFiles": {},
+        "checks": [
+          {
+            "type": "commandRegex",
+            "pattern": "^ps(\\s|$)",
+            "label": "Has listado procesos con ps"
+          },
+          {
+            "type": "processKilled",
+            "pid": 1337,
+            "label": "Has detenido el proceso proceso_test.py (PID 1337)"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "df\\s+-h",
+            "label": "Has comprobado el espacio en disco con df -h"
+          },
+          {
+            "type": "fileContains",
+            "path": "/home/alumno/memoria.txt",
+            "text": "Mem:",
+            "label": "Has guardado la salida de free -h en ~/memoria.txt"
+          }
+        ],
+        "hint": "Ejecuta 'ps aux' para ver el PID de proceso_test.py (1337), detenlo con 'kill 1337', ejecuta 'df -h' y usa 'free -h > ~/memoria.txt'.",
+        "solutionHint": "ps aux  ->  kill 1337  ->  df -h  ->  free -h > ~/memoria.txt"
+      }
+    },
+    {
+      "id": "2-5-ubuntu-paquetes-logs",
+      "title": "2.5 Lab Ubuntu IV: Paquetes APT y Auditoría de Logs",
+      "type": "terminal",
+      "xp": 110,
+      "pages": [
+        {
+          "title": "Gestión de software con APT y lectura de logs",
+          "paragraphs": [
+            "En distribuciones basadas en Debian/Ubuntu el gestor de paquetes estándar es APT. Antes de instalar software nuevo se actualiza el índice de repositorios."
+          ],
+          "bullets": [
+            "sudo apt update : actualiza la lista de paquetes disponibles.",
+            "sudo apt install <paquete> : instala un paquete (ej. htop, nginx).",
+            "head -n 5 archivo / tail -n 5 archivo : muestra las primeras o últimas líneas de un log.",
+            "wc -l archivo : cuenta cuántas líneas tiene un archivo o una salida con pipe."
+          ],
+          "tip": "Los archivos /var/log/syslog y /var/log/auth.log son el primer sitio donde mirar si un servicio falla o hay intentos de acceso."
+        }
+      ],
+      "challenge": {
+        "profile": "ubuntu",
+        "prompt": "1) Actualiza repositorios con 'sudo apt update' e instala 'htop' con 'sudo apt install htop'. 2) Extrae las líneas que contengan 'sshd' de '/var/log/syslog' y guárdalas en '/home/alumno/ssh_syslog.txt'. 3) Muestra las últimas líneas de '/var/log/auth.log' con tail.",
+        "initialFiles": {},
+        "checks": [
+          {
+            "type": "commandRegex",
+            "pattern": "apt(-get)?\\s+update",
+            "label": "Has actualizado índices con apt update"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "apt(-get)?\\s+install\\s+htop",
+            "label": "Has instalado htop con apt install"
+          },
+          {
+            "type": "fileContains",
+            "path": "/home/alumno/ssh_syslog.txt",
+            "text": "sshd",
+            "label": "Guardado filtrado de sshd en ~/ssh_syslog.txt"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "tail.*/var/log/auth\\.log",
+            "label": "Has inspeccionado /var/log/auth.log con tail"
+          }
+        ],
+        "hint": "Usa 'sudo apt update', 'sudo apt install htop', 'grep sshd /var/log/syslog > ~/ssh_syslog.txt' y 'tail -n 5 /var/log/auth.log'.",
+        "solutionHint": "sudo apt update && sudo apt install htop && grep sshd /var/log/syslog > ~/ssh_syslog.txt && tail -n 5 /var/log/auth.log"
+      }
+    },
+    {
+      "id": "2-6-kali-recon",
+      "title": "2.6 Lab Kali Linux: Reconocimiento de Red",
+      "type": "terminal",
+      "xp": 120,
+      "pages": [
+        {
+          "title": "Kali Linux en entornos de laboratorio autorizados",
+          "paragraphs": [
+            "Kali Linux es una distribución basada en Debian pensada para auditoría de seguridad y administración de redes. Solo debe utilizarse en redes propias o laboratorios autorizados.",
+            "En esta misión estás conectado como root a una red aislada de laboratorio (192.168.56.0/24). Primero consulta tu IP, revisa /root/objetivos.txt y escanea los servicios del servidor web de prácticas."
+          ],
+          "bullets": [
+            "ip a : muestra tus interfaces de red e IP local.",
+            "ping -c 2 <ip> : comprueba conectividad ICMP con un equipo.",
+            "nmap -sV <ip> : detecta puertos abiertos y versiones de servicios.",
+            "curl http://<ip> : realiza una petición HTTP al servidor."
+          ],
+          "tip": "Documentar los hallazgos en un archivo de informe es parte fundamental de cualquier auditoría de sistemas."
+        }
+      ],
+      "challenge": {
+        "profile": "kali",
+        "prompt": "1) Comprueba tu IP con 'ip a'. 2) Escanea el servidor de laboratorio 192.168.56.10 con 'nmap -sV 192.168.56.10' guardando la salida en '/root/informe.txt'. 3) Comprueba qué devuelve el servicio web con 'curl http://192.168.56.10'.",
+        "initialFiles": {},
+        "checks": [
+          {
+            "type": "commandRegex",
+            "pattern": "^(ip\\s+a|ifconfig)",
+            "label": "Has comprobado tu configuración de red con ip a"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "nmap\\s+.*-sV.*192\\.168\\.56\\.10|nmap\\s+192\\.168\\.56\\.10\\s+-sV",
+            "label": "Has ejecutado nmap -sV sobre 192.168.56.10"
+          },
+          {
+            "type": "fileContains",
+            "path": "/root/informe.txt",
+            "text": "nginx",
+            "label": "El informe /root/informe.txt contiene el servicio nginx"
+          },
+          {
+            "type": "commandRegex",
+            "pattern": "curl\\s+.*192\\.168\\.56\\.10",
+            "label": "Has verificado la respuesta web con curl"
+          }
+        ],
+        "hint": "Empieza con 'ip a', luego redirige 'nmap -sV 192.168.56.10 > /root/informe.txt' y termina con 'curl http://192.168.56.10'.",
+        "solutionHint": "ip a  ->  nmap -sV 192.168.56.10 > /root/informe.txt  ->  curl http://192.168.56.10"
+      }
+    },
+    {
+      "id": "2-7-practica-final-so",
+      "title": "2.7 Práctica Final Evaluable: Reto Integral SO",
+      "type": "terminal",
+      "isFinalPractice": true,
+      "xp": 180,
+      "pages": [
+        {
+          "title": "Misión Final de Evaluación (Ubuntu + Seguridad)",
+          "paragraphs": [
+            "Esta práctica final resume todo el cartucho de Sistemas Operativos: estructura de directorios, permisos octales, control de procesos, análisis de logs y reconocimiento de red.",
+            "Completa los 5 objetivos en la terminal simulada y pulsa 'GUARDAR MISIÓN COMPLETADA' para registrar tu evaluación."
+          ],
+          "tip": "Si tu profesora ha activado el Modo Examen, los botones de pista/solución aparecerán bloqueados. ¡Demuestra lo que dominas!"
+        }
+      ],
+      "challenge": {
+        "profile": "kali",
+        "prompt": "1) Crea el directorio '/root/auditoria_final'. 2) Crea '/root/auditoria_final/check.sh' (con 'touch' o 'echo') y dale permisos 750. 3) Mata el proceso anómalo PID 1337 tras comprobarlo con 'ps aux'. 4) Guarda las líneas con 'Failed' de /var/log/auth.log en '/root/auditoria_final/alertas.txt'. 5) Escanea toda la subred '192.168.56.0/24' con nmap y guarda el resultado en '/root/auditoria_final/red.txt'.",
+        "initialFiles": {},
+        "checks": [
+          {
+            "type": "dirExists",
+            "path": "/root/auditoria_final",
+            "label": "Directorio /root/auditoria_final creado"
+          },
+          {
+            "type": "filePerms",
+            "path": "/root/auditoria_final/check.sh",
+            "perms": "750",
+            "label": "Script check.sh creado con permisos 750"
+          },
+          {
+            "type": "processKilled",
+            "pid": 1337,
+            "label": "Proceso sospechoso PID 1337 detenido con kill"
+          },
+          {
+            "type": "fileContains",
+            "path": "/root/auditoria_final/alertas.txt",
+            "text": "Failed",
+            "label": "Alertas de auth.log guardadas en alertas.txt"
+          },
+          {
+            "type": "fileContains",
+            "path": "/root/auditoria_final/red.txt",
+            "text": "192.168.56.20",
+            "label": "Escaneo de subred 192.168.56.0/24 guardado en red.txt"
+          }
+        ],
+        "hint": "Paso a paso: 1) mkdir -p /root/auditoria_final  2) touch y chmod 750  3) ps aux y kill 1337  4) grep Failed /var/log/auth.log > ...  5) nmap 192.168.56.0/24 > ...",
+        "solutionHint": "mkdir -p /root/auditoria_final && touch /root/auditoria_final/check.sh && chmod 750 /root/auditoria_final/check.sh && kill 1337 && grep Failed /var/log/auth.log > /root/auditoria_final/alertas.txt && nmap 192.168.56.0/24 > /root/auditoria_final/red.txt"
+      }
+    }
+  ]
+}

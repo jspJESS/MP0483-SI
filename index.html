@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAM1 Sistemas Quest · Game Boy Pocket Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body class="lcd-grid-on">
+  <div class="console-shell">
+    <!-- Carcasa superior estilo Game Boy Pocket -->
+    <header class="console-top-bar">
+      <div class="console-brand">
+        <span class="battery-block" title="Estado de energía">
+          <span class="battery-led"></span>
+          <span class="battery-label">BATTERY</span>
+        </span>
+        <span class="bezel-lines" aria-hidden="true"></span>
+        <span class="bezel-title">DOT MATRIX · DAM1-SI QUEST</span>
+        <span class="bezel-lines" aria-hidden="true"></span>
+      </div>
+      <div class="hardware-toggles">
+        <button id="btn-toggle-grid" class="hw-btn" type="button" title="Activar o desactivar rejilla LCD">
+          GRID: ON
+        </button>
+        <button id="btn-toggle-sfx" class="hw-btn" type="button" title="Activar o silenciar sonido 8-bit">
+          SFX: ON
+        </button>
+      </div>
+    </header>
+
+    <!-- Bisel oscuro de pantalla -->
+    <main class="screen-bezel">
+      <section class="lcd-screen" id="app-root" aria-live="polite">
+        <div class="boot-screen">
+          <p class="pixel-title">DAM1 SISTEMAS®</p>
+          <p class="boot-sub">CARGANDO CARTUCHO...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controles inferiores físicos decorativos + funcionales -->
+    <footer class="console-controls">
+      <div class="dpad-cluster" aria-label="Cruceta de navegación">
+        <button class="dpad-btn dpad-up" data-key="ArrowUp" title="Subir (Flecha arriba)">▲</button>
+        <div class="dpad-mid">
+          <button class="dpad-btn dpad-left" data-key="ArrowLeft" title="Anterior (Flecha izquierda)">◀</button>
+          <span class="dpad-center">●</span>
+          <button class="dpad-btn dpad-right" data-key="ArrowRight" title="Siguiente (Flecha derecha)">▶</button>
+        </div>
+        <button class="dpad-btn dpad-down" data-key="ArrowDown" title="Bajar (Flecha abajo)">▼</button>
+      </div>
+
+      <div class="meta-buttons">
+        <button id="hw-select" class="pill-btn" type="button" title="Ir al Mapa de Módulos">SELECT · MAPA</button>
+        <button id="hw-start" class="pill-btn" type="button" title="Panel o Perfil">START · PERFIL</button>
+      </div>
+
+      <div class="ab-cluster">
+        <button id="hw-btn-b" class="round-btn" type="button" title="Volver atrás (Esc)">B</button>
+        <button id="hw-btn-a" class="round-btn round-btn-a" type="button" title="Aceptar / Avanzar (Enter)">A</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

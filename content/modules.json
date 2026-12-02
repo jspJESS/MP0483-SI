@@ -1,0 +1,7 @@
+{
+  "course": "CFGS DAM1 - Sistemas Informáticos",
+  "modules": [
+    "./content/modules/01-hardware-software-firmware.json",
+    "./content/modules/02-sistemas-operativos.json"
+  ]
+}
